@@ -15,6 +15,21 @@ def main():
     print('cands=%d prologue-ok=%d' % (len(cands), len(good)))
     for t in good:
         print('$%04X from %s' % (t, ','.join('$%04X' % s for s in cands[t][:4])))
+    try:
+        import os as _os
+        _here = _os.path.dirname(_os.path.abspath(__file__))
+        root = _here + '/../info/manual_entries.txt'
+        _base = path.rsplit('/', 1)[-1]
+        bank = int(''.join(c for c in _base if c.isdigit()) or -1)
+        if _os.path.exists(root):
+            for ln in open(root):
+                p = ln.split('#', 1)[0].split()
+                if len(p) == 2 and int(p[0]) == bank and int(p[1], 16) not in good:
+                    good.append(int(p[1], 16))
+                    print('manual seed: $%04X' % int(p[1], 16))
+    except Exception as ex:
+        print('manual seed skipped: %s' % ex)
+    good = sorted(set(good))
     open(path + '.entries', 'w').write(' '.join('%04X' % t for t in good))
     print('wrote ' + path + '.entries')
 main()

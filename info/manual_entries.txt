@@ -1,0 +1,4 @@
+# manual cross-bank entry seeds (BANK ADDR): code reached only via the $8000 window,
+# invisible to harvest.py (no in-bank jsr/jmp) and to tracefeed (inside Code).
+# E2: JTS APU-init $801D called from fixed-bank NMI (jsr L801D, bank5 mapped).
+5 801D
