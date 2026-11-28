@@ -28,6 +28,7 @@ RANGE { START $87E3; END $87EA; TYPE ByteTable; };
 RANGE { START $8828; END $8852; TYPE ByteTable; };
 RANGE { START $887E; END $BFFF; TYPE ByteTable; };
 LABEL { NAME "entry_8009"; ADDR $8009; };
+LABEL { NAME "entry_801D"; ADDR $801D; };
 LABEL { NAME "entry_8045"; ADDR $8045; };
 LABEL { NAME "entry_80A5"; ADDR $80A5; };
 LABEL { NAME "entry_80BA"; ADDR $80BA; };

@@ -12,7 +12,8 @@ for i in 0 1 2 3 4 5 6; do
   python3 "$D/tools/harvest.py" "$W/prg${i}.bin" 8000 > /dev/null
   E=$(cat "$W/prg${i}.bin.entries")
   if [ -f "$W/prg${i}.bin.tentries" ]; then E="$E $(cat "$W/prg${i}.bin.tentries")"; fi
-  python3 "$D/tools/analyze.py" "$W/prg${i}.bin" 8000 $E --info "$D/info/prg${i}_auto.info" | head -n 1
+  EXCL=""; if [ "$i" = "6" ]; then EXCL="--excl 81DE-81E9"; fi # dead linear fallthrough after noreturn jsr LCD36; live overlap entry $81EA must stay Code
+  python3 "$D/tools/analyze.py" "$W/prg${i}.bin" 8000 $E $EXCL --info "$D/info/prg${i}_auto.info" | head -n 1
   da65 --start-addr '$8000' --info "$D/info/prg${i}_auto.info" "$W/prg${i}.bin" -o "$W/prg${i}_auto.s"
   ca65 --cpu 6502 "$W/prg${i}_auto.s" -o "$W/prg${i}_auto.o"
   ld65 -C "$D/cfg/bank8000.cfg" -o "$W/prg${i}_auto.bin" "$W/prg${i}_auto.o"
