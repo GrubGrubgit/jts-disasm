@@ -7,6 +7,11 @@ W="$D/../work/banks-jts"
 R="$D/../work/roms-new/journey-to-silius-usa.nes"
 echo "== split =="
 python3 "$D/tools/split_rom.py" "$R" "$W"
+for i in 1 2 4 5 6 7; do
+  if [ ! -f "$W/prg${i}.bin.tentries" ] && [ -f "$D/tentries/prg${i}.tentries" ]; then
+    cp "$D/tentries/prg${i}.tentries" "$W/prg${i}.bin.tentries"
+  fi
+done
 echo "== banks 0-6 =="
 for i in 0 1 2 3 4 5 6; do
   python3 "$D/tools/harvest.py" "$W/prg${i}.bin" 8000 > /dev/null
